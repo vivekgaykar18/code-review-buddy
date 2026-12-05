@@ -1,0 +1,495 @@
+{
+  "n_snippets": 288,
+  "n_families": 72,
+  "n_train": 216,
+  "n_test": 72,
+  "n_train_families": 54,
+  "n_test_families": 18,
+  "test_families": [
+    "apply_percent",
+    "bad_indent",
+    "count_equals_cryptic",
+    "grade_band",
+    "grade_band_cryptic",
+    "index_of",
+    "missing_colon_def",
+    "naive_fib",
+    "nested_search",
+    "noisy_comments",
+    "quadratic_pairs",
+    "remove_while_loop",
+    "shadow_sum",
+    "skip_first",
+    "stacked_conditions",
+    "string_concat",
+    "unclosed_string",
+    "unique_cryptic"
+  ],
+  "cv_macro_f1_mean": 0.7002645502645503,
+  "cv_macro_f1_std": 0.09650411466720075,
+  "scores": {
+    "Majority": {
+      "accuracy": 0.16666666666666666,
+      "macro_f1": 0.047619047619047616,
+      "semantic_macro_f1": 0.05714285714285714,
+      "per_class_f1": {
+        "clean": 0.2857142857142857,
+        "naming": 0.0,
+        "logic": 0.0,
+        "efficiency": 0.0,
+        "readability": 0.0,
+        "syntax": 0.0
+      }
+    },
+    "Rules": {
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.5435897435897435,
+      "semantic_macro_f1": 0.4523076923076923,
+      "per_class_f1": {
+        "clean": 0.46153846153846156,
+        "naming": 1.0,
+        "logic": 0.0,
+        "efficiency": 0.0,
+        "readability": 0.8,
+        "syntax": 1.0
+      }
+    },
+    "Text": {
+      "accuracy": 0.4444444444444444,
+      "macro_f1": 0.4222222222222222,
+      "semantic_macro_f1": 0.38666666666666666,
+      "per_class_f1": {
+        "clean": 0.0,
+        "naming": 0.8,
+        "logic": 0.8,
+        "efficiency": 0.3333333333333333,
+        "readability": 0.0,
+        "syntax": 0.6
+      }
+    },
+    "Structure": {
+      "accuracy": 0.6388888888888888,
+      "macro_f1": 0.6527629233511587,
+      "semantic_macro_f1": 0.5833155080213904,
+      "per_class_f1": {
+        "clean": 0.35294117647058826,
+        "naming": 1.0,
+        "logic": 0.4,
+        "efficiency": 0.36363636363636365,
+        "readability": 0.8,
+        "syntax": 1.0
+      }
+    },
+    "Combined": {
+      "accuracy": 0.5833333333333334,
+      "macro_f1": 0.598989898989899,
+      "semantic_macro_f1": 0.5187878787878788,
+      "per_class_f1": {
+        "clean": 0.13333333333333333,
+        "naming": 1.0,
+        "logic": 0.4,
+        "efficiency": 0.3333333333333333,
+        "readability": 0.7272727272727273,
+        "syntax": 1.0
+      }
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "efficiency",
+      "predicted": "clean",
+      "count": 8
+    },
+    {
+      "true": "clean",
+      "predicted": "logic",
+      "count": 4
+    },
+    {
+      "true": "clean",
+      "predicted": "efficiency",
+      "count": 4
+    },
+    {
+      "true": "logic",
+      "predicted": "clean",
+      "count": 4
+    },
+    {
+      "true": "logic",
+      "predicted": "efficiency",
+      "count": 4
+    },
+    {
+      "true": "readability",
+      "predicted": "clean",
+      "count": 4
+    }
+  ],
+  "top_tokens": {
+    "clean": [
+      {
+        "feature": "lengths",
+        "coefficient": 0.940234081289279
+      },
+      {
+        "feature": "count",
+        "coefficient": 0.9226720153102106
+      },
+      {
+        "feature": "not",
+        "coefficient": 0.8259783676437211
+      },
+      {
+        "feature": ": lengths",
+        "coefficient": 0.7585749365890028
+      },
+      {
+        "feature": "upper",
+        "coefficient": 0.757956365392497
+      },
+      {
+        "feature": "lower",
+        "coefficient": 0.757956365392497
+      },
+      {
+        "feature": "best",
+        "coefficient": 0.7542110836448016
+      },
+      {
+        "feature": ": count",
+        "coefficient": 0.7444059723368494
+      }
+    ],
+    "efficiency": [
+      {
+        "feature": "ordered",
+        "coefficient": 0.861537672561425
+      },
+      {
+        "feature": ": ordered",
+        "coefficient": 0.8598711241174818
+      },
+      {
+        "feature": "copied",
+        "coefficient": 0.8081232110328113
+      },
+      {
+        "feature": "found",
+        "coefficient": 0.7810889693844216
+      },
+      {
+        "feature": "= [",
+        "coefficient": 0.7311804517562976
+      },
+      {
+        "feature": "] for",
+        "coefficient": 0.7155084947658199
+      },
+      {
+        "feature": ") return",
+        "coefficient": 0.69897824071913
+      },
+      {
+        "feature": ".",
+        "coefficient": 0.677661352881312
+      }
+    ],
+    "logic": [
+      {
+        "feature": "bucket",
+        "coefficient": 0.9502420289918648
+      },
+      {
+        "feature": "smallest",
+        "coefficient": 0.8937754436414196
+      },
+      {
+        "feature": "product",
+        "coefficient": 0.8917004178292817
+      },
+      {
+        "feature": "last",
+        "coefficient": 0.8629447822027027
+      },
+      {
+        "feature": "matches",
+        "coefficient": 0.8579891613697939
+      },
+      {
+        "feature": ": product",
+        "coefficient": 0.719418282502272
+      },
+      {
+        "feature": "saved",
+        "coefficient": 0.6626643529797812
+      },
+      {
+        "feature": "is",
+        "coefficient": 0.6421948438027111
+      }
+    ],
+    "naming": [
+      {
+        "feature": "currentitem",
+        "coefficient": 2.124137533668112
+      },
+      {
+        "feature": "currentitem )",
+        "coefficient": 0.9189744077820592
+      },
+      {
+        "feature": "totalvalue",
+        "coefficient": 0.877596649931788
+      },
+      {
+        "feature": "( currentitem",
+        "coefficient": 0.7778953506320129
+      },
+      {
+        "feature": "for currentitem",
+        "coefficient": 0.7743498599744186
+      },
+      {
+        "feature": "currentitem in",
+        "coefficient": 0.7743498599744186
+      },
+      {
+        "feature": "if currentitem",
+        "coefficient": 0.6494263854486548
+      },
+      {
+        "feature": "itemlengths",
+        "coefficient": 0.6484788778176862
+      }
+    ],
+    "readability": [
+      {
+        "feature": "+",
+        "coefficient": 1.286890299767825
+      },
+      {
+        "feature": "and",
+        "coefficient": 1.114413014640359
+      },
+      {
+        "feature": "!=",
+        "coefficient": 0.8953396239473231
+      },
+      {
+        "feature": ">=",
+        "coefficient": 0.7250800774923438
+      },
+      {
+        "feature": ">= :",
+        "coefficient": 0.6796261534760271
+      },
+      {
+        "feature": "!= and",
+        "coefficient": 0.6781536841945529
+      },
+      {
+        "feature": "str",
+        "coefficient": 0.6274441028518711
+      },
+      {
+        "feature": "str (",
+        "coefficient": 0.6274441028518711
+      }
+    ],
+    "syntax": [
+      {
+        "feature": "return len",
+        "coefficient": 0.908680326802078
+      },
+      {
+        "feature": ": return",
+        "coefficient": 0.7945565885707953
+      },
+      {
+        "feature": "> return",
+        "coefficient": 0.6840132456530361
+      },
+      {
+        "feature": "++",
+        "coefficient": 0.6571668475239778
+      },
+      {
+        "feature": "++ return",
+        "coefficient": 0.6571668475239778
+      },
+      {
+        "feature": ": print",
+        "coefficient": 0.6474633511854525
+      },
+      {
+        "feature": "print",
+        "coefficient": 0.6474633511854525
+      },
+      {
+        "feature": "let",
+        "coefficient": 0.6321120911626659
+      }
+    ]
+  },
+  "structure_coefficients": {
+    "clean": [
+      {
+        "feature": "n_ifs",
+        "coefficient": 1.5156630125868993
+      },
+      {
+        "feature": "n_calls",
+        "coefficient": 0.7026246223877518
+      },
+      {
+        "feature": "n_augassign",
+        "coefficient": 0.6209267944154798
+      },
+      {
+        "feature": "n_lines",
+        "coefficient": 0.4175127599543993
+      },
+      {
+        "feature": "max_nesting",
+        "coefficient": 0.40414899284970085
+      },
+      {
+        "feature": "max_indent",
+        "coefficient": 0.33381632471911266
+      }
+    ],
+    "efficiency": [
+      {
+        "feature": "n_loops",
+        "coefficient": 1.0839331649287767
+      },
+      {
+        "feature": "max_loop_nesting",
+        "coefficient": 1.0839331649287767
+      },
+      {
+        "feature": "n_calls",
+        "coefficient": 0.8780260829555285
+      },
+      {
+        "feature": "mean_ident_len",
+        "coefficient": 0.3488622237755371
+      },
+      {
+        "feature": "n_chars",
+        "coefficient": 0.2027859514920966
+      },
+      {
+        "feature": "avg_line_len",
+        "coefficient": 0.08034328351459037
+      }
+    ],
+    "logic": [
+      {
+        "feature": "parses",
+        "coefficient": 0.5999127755259619
+      },
+      {
+        "feature": "n_functions",
+        "coefficient": 0.5999127755259619
+      },
+      {
+        "feature": "n_is_compares",
+        "coefficient": 0.40847286563774987
+      },
+      {
+        "feature": "n_mutable_defaults",
+        "coefficient": 0.316820564961142
+      },
+      {
+        "feature": "avg_line_len",
+        "coefficient": 0.31606531785431663
+      },
+      {
+        "feature": "max_loop_nesting",
+        "coefficient": 0.2270158267501645
+      }
+    ],
+    "naming": [
+      {
+        "feature": "camel_case_ratio",
+        "coefficient": 1.9939965159998012
+      },
+      {
+        "feature": "short_ident_ratio",
+        "coefficient": 1.3285632023688425
+      },
+      {
+        "feature": "mean_ident_len",
+        "coefficient": 0.3390011762441506
+      },
+      {
+        "feature": "n_functions",
+        "coefficient": 0.08468498692432945
+      },
+      {
+        "feature": "parses",
+        "coefficient": 0.08468498692432945
+      },
+      {
+        "feature": "max_line_len",
+        "coefficient": 0.07427691428768722
+      }
+    ],
+    "readability": [
+      {
+        "feature": "n_magic_numbers",
+        "coefficient": 1.3235950763137936
+      },
+      {
+        "feature": "max_line_len",
+        "coefficient": 0.8480853411712068
+      },
+      {
+        "feature": "avg_line_len",
+        "coefficient": 0.7979793613519353
+      },
+      {
+        "feature": "n_chars",
+        "coefficient": 0.780272076232101
+      },
+      {
+        "feature": "n_ifs",
+        "coefficient": 0.5626183495341904
+      },
+      {
+        "feature": "max_indent",
+        "coefficient": 0.4657596816198621
+      }
+    ],
+    "syntax": [
+      {
+        "feature": "mean_ident_len",
+        "coefficient": 0.1320914123717255
+      },
+      {
+        "feature": "comment_ratio",
+        "coefficient": 0.0
+      },
+      {
+        "feature": "has_docstring",
+        "coefficient": 0.0
+      },
+      {
+        "feature": "n_is_compares",
+        "coefficient": -0.03701599246484132
+      },
+      {
+        "feature": "n_magic_numbers",
+        "coefficient": -0.04331254242382494
+      },
+      {
+        "feature": "camel_case_ratio",
+        "coefficient": -0.04333183509537056
+      }
+    ]
+  },
+  "split": "25% of families held out inside each label, seed 42",
+  "model": "TF-IDF token unigrams and bigrams, scaled structural counts, logistic regression"
+}

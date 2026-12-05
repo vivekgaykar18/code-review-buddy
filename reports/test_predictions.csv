@@ -1,0 +1,553 @@
+snippet_id,label,family,why,code,predicted,correct
+S0000,clean,apply_percent,"Turns a percent into a rate, then applies it once.","def summarize_price(price):
+    rate = 4 / 100
+    return price * (1 - rate)
+",logic,False
+S0001,clean,apply_percent,"Turns a percent into a rate, then applies it once.","def summarize_score(score):
+    rate = 2 / 100
+    return score * (1 - rate)
+",logic,False
+S0002,clean,apply_percent,"Turns a percent into a rate, then applies it once.","def summarize_temp(temp):
+    rate = 3 / 100
+    return temp * (1 - rate)
+",logic,False
+S0003,clean,apply_percent,"Turns a percent into a rate, then applies it once.","def summarize_vote(vote):
+    rate = 6 / 100
+    return vote * (1 - rate)
+",logic,False
+S0024,clean,grade_band,Uses a flat series of thresholds for letter grades.,"def summarize_price(price):
+    if price >= 90:
+        return ""A""
+    if price >= 80:
+        return ""B""
+    if price >= 70:
+        return ""C""
+    if price >= 60:
+        return ""D""
+    return ""F""
+",readability,False
+S0025,clean,grade_band,Uses a flat series of thresholds for letter grades.,"def summarize_score(score):
+    if score >= 90:
+        return ""A""
+    if score >= 80:
+        return ""B""
+    if score >= 70:
+        return ""C""
+    if score >= 60:
+        return ""D""
+    return ""F""
+",readability,False
+S0026,clean,grade_band,Uses a flat series of thresholds for letter grades.,"def summarize_temp(temp):
+    if temp >= 90:
+        return ""A""
+    if temp >= 80:
+        return ""B""
+    if temp >= 70:
+        return ""C""
+    if temp >= 60:
+        return ""D""
+    return ""F""
+",clean,True
+S0027,clean,grade_band,Uses a flat series of thresholds for letter grades.,"def summarize_vote(vote):
+    if vote >= 90:
+        return ""A""
+    if vote >= 80:
+        return ""B""
+    if vote >= 70:
+        return ""C""
+    if vote >= 60:
+        return ""D""
+    return ""F""
+",clean,True
+S0028,clean,index_of,"Returns the first matching index, or -1 when nothing matches.","def summarize_price(prices, price):
+    for index, value in enumerate(prices):
+        if value == price:
+            return index
+    return -1
+",efficiency,False
+S0029,clean,index_of,"Returns the first matching index, or -1 when nothing matches.","def summarize_score(scores, score):
+    for index, value in enumerate(scores):
+        if value == score:
+            return index
+    return -1
+",efficiency,False
+S0030,clean,index_of,"Returns the first matching index, or -1 when nothing matches.","def summarize_temp(temps, temp):
+    for index, value in enumerate(temps):
+        if value == temp:
+            return index
+    return -1
+",efficiency,False
+S0031,clean,index_of,"Returns the first matching index, or -1 when nothing matches.","def summarize_vote(votes, vote):
+    for index, value in enumerate(votes):
+        if value == vote:
+            return index
+    return -1
+",efficiency,False
+S0056,efficiency,naive_fib,Recomputes the same Fibonacci values many times.,"def summarize_price(limit):
+    def fib(n):
+        if n <= 1:
+            return n
+        return fib(n - 1) + fib(n - 2)
+    return fib(limit)
+",clean,False
+S0057,efficiency,naive_fib,Recomputes the same Fibonacci values many times.,"def summarize_score(limit):
+    def fib(n):
+        if n <= 1:
+            return n
+        return fib(n - 1) + fib(n - 2)
+    return fib(limit)
+",clean,False
+S0058,efficiency,naive_fib,Recomputes the same Fibonacci values many times.,"def summarize_temp(limit):
+    def fib(n):
+        if n <= 1:
+            return n
+        return fib(n - 1) + fib(n - 2)
+    return fib(limit)
+",clean,False
+S0059,efficiency,naive_fib,Recomputes the same Fibonacci values many times.,"def summarize_vote(limit):
+    def fib(n):
+        if n <= 1:
+            return n
+        return fib(n - 1) + fib(n - 2)
+    return fib(limit)
+",clean,False
+S0068,efficiency,quadratic_pairs,Compares every item with every other item using two loops.,"def summarize_price(prices, tax):
+    count = 0
+    for price in prices:
+        for value in tax:
+            if price == value:
+                count += 1
+    return count
+",efficiency,True
+S0069,efficiency,quadratic_pairs,Compares every item with every other item using two loops.,"def summarize_score(scores, bonus):
+    count = 0
+    for score in scores:
+        for value in bonus:
+            if score == value:
+                count += 1
+    return count
+",efficiency,True
+S0070,efficiency,quadratic_pairs,Compares every item with every other item using two loops.,"def summarize_temp(temps, offset):
+    count = 0
+    for temp in temps:
+        for value in offset:
+            if temp == value:
+                count += 1
+    return count
+",efficiency,True
+S0071,efficiency,quadratic_pairs,Compares every item with every other item using two loops.,"def summarize_vote(votes, weight):
+    count = 0
+    for vote in votes:
+        for value in weight:
+            if vote == value:
+                count += 1
+    return count
+",efficiency,True
+S0092,efficiency,string_concat,Adds onto a string inside a loop instead of joining the parts once.,"def summarize_price(prices):
+    text = """"
+    for price in prices:
+        text += str(price)
+    return text
+",clean,False
+S0093,efficiency,string_concat,Adds onto a string inside a loop instead of joining the parts once.,"def summarize_score(scores):
+    text = """"
+    for score in scores:
+        text += str(score)
+    return text
+",clean,False
+S0094,efficiency,string_concat,Adds onto a string inside a loop instead of joining the parts once.,"def summarize_temp(temps):
+    text = """"
+    for temp in temps:
+        text += str(temp)
+    return text
+",clean,False
+S0095,efficiency,string_concat,Adds onto a string inside a loop instead of joining the parts once.,"def summarize_vote(votes):
+    text = """"
+    for vote in votes:
+        text += str(vote)
+    return text
+",clean,False
+S0128,logic,remove_while_loop,Removes items from the same list the loop is walking.,"def summarize_price(prices, tax):
+    for price in prices:
+        if price == tax:
+            prices.remove(price)
+    return prices
+",clean,False
+S0129,logic,remove_while_loop,Removes items from the same list the loop is walking.,"def summarize_score(scores, bonus):
+    for score in scores:
+        if score == bonus:
+            scores.remove(score)
+    return scores
+",clean,False
+S0130,logic,remove_while_loop,Removes items from the same list the loop is walking.,"def summarize_temp(temps, offset):
+    for temp in temps:
+        if temp == offset:
+            temps.remove(temp)
+    return temps
+",clean,False
+S0131,logic,remove_while_loop,Removes items from the same list the loop is walking.,"def summarize_vote(votes, weight):
+    for vote in votes:
+        if vote == weight:
+            votes.remove(vote)
+    return votes
+",clean,False
+S0136,logic,shadow_sum,"The name sum is used as a number, then called as the built-in function.","def summarize_price(prices):
+    sum = 0
+    for price in prices:
+        sum = sum + price
+    return sum(prices)
+",logic,True
+S0137,logic,shadow_sum,"The name sum is used as a number, then called as the built-in function.","def summarize_score(scores):
+    sum = 0
+    for score in scores:
+        sum = sum + score
+    return sum(scores)
+",logic,True
+S0138,logic,shadow_sum,"The name sum is used as a number, then called as the built-in function.","def summarize_temp(temps):
+    sum = 0
+    for temp in temps:
+        sum = sum + temp
+    return sum(temps)
+",logic,True
+S0139,logic,shadow_sum,"The name sum is used as a number, then called as the built-in function.","def summarize_vote(votes):
+    sum = 0
+    for vote in votes:
+        sum = sum + vote
+    return sum(votes)
+",logic,True
+S0140,logic,skip_first,"Builds a copy but starts the range at 1, so the first item disappears.","def summarize_price(prices):
+    copied = []
+    for index in range(1, len(prices)):
+        copied.append(prices[index])
+    return copied
+",efficiency,False
+S0141,logic,skip_first,"Builds a copy but starts the range at 1, so the first item disappears.","def summarize_score(scores):
+    copied = []
+    for index in range(1, len(scores)):
+        copied.append(scores[index])
+    return copied
+",efficiency,False
+S0142,logic,skip_first,"Builds a copy but starts the range at 1, so the first item disappears.","def summarize_temp(temps):
+    copied = []
+    for index in range(1, len(temps)):
+        copied.append(temps[index])
+    return copied
+",efficiency,False
+S0143,logic,skip_first,"Builds a copy but starts the range at 1, so the first item disappears.","def summarize_vote(votes):
+    copied = []
+    for index in range(1, len(votes)):
+        copied.append(votes[index])
+    return copied
+",efficiency,False
+S0156,naming,count_equals_cryptic,"Same count as the clean version, but every name is one letter.","def f(a, b):
+    s = 0
+    for x in a:
+        if x == b:
+            s += 1
+    return s
+",naming,True
+S0157,naming,count_equals_cryptic,"Same count as the clean version, but every name is one letter.","def g(b, c):
+    t = 0
+    for y in b:
+        if y == c:
+            t += 1
+    return t
+",naming,True
+S0158,naming,count_equals_cryptic,"Same count as the clean version, but every name is one letter.","def h(c, d):
+    u = 0
+    for z in c:
+        if z == d:
+            u += 1
+    return u
+",naming,True
+S0159,naming,count_equals_cryptic,"Same count as the clean version, but every name is one letter.","def p(d, e):
+    v = 0
+    for w in d:
+        if w == e:
+            v += 1
+    return v
+",naming,True
+S0168,naming,grade_band_cryptic,"Same grade bands, but the function and argument are one letter.","def f(a):
+    if a >= 90:
+        return ""A""
+    if a >= 80:
+        return ""B""
+    if a >= 70:
+        return ""C""
+    if a >= 60:
+        return ""D""
+    return ""F""
+",naming,True
+S0169,naming,grade_band_cryptic,"Same grade bands, but the function and argument are one letter.","def g(b):
+    if b >= 90:
+        return ""A""
+    if b >= 80:
+        return ""B""
+    if b >= 70:
+        return ""C""
+    if b >= 60:
+        return ""D""
+    return ""F""
+",naming,True
+S0170,naming,grade_band_cryptic,"Same grade bands, but the function and argument are one letter.","def h(c):
+    if c >= 90:
+        return ""A""
+    if c >= 80:
+        return ""B""
+    if c >= 70:
+        return ""C""
+    if c >= 60:
+        return ""D""
+    return ""F""
+",naming,True
+S0171,naming,grade_band_cryptic,"Same grade bands, but the function and argument are one letter.","def p(d):
+    if d >= 90:
+        return ""A""
+    if d >= 80:
+        return ""B""
+    if d >= 70:
+        return ""C""
+    if d >= 60:
+        return ""D""
+    return ""F""
+",naming,True
+S0184,naming,unique_cryptic,"Same unique-list idea, but every name is one letter.","def f(a):
+    s = set()
+    b = []
+    for x in a:
+        if x not in s:
+            s.add(x)
+            b.append(x)
+    return b
+",naming,True
+S0185,naming,unique_cryptic,"Same unique-list idea, but every name is one letter.","def g(b):
+    t = set()
+    c = []
+    for y in b:
+        if y not in t:
+            t.add(y)
+            c.append(y)
+    return c
+",naming,True
+S0186,naming,unique_cryptic,"Same unique-list idea, but every name is one letter.","def h(c):
+    u = set()
+    d = []
+    for z in c:
+        if z not in u:
+            u.add(z)
+            d.append(z)
+    return d
+",naming,True
+S0187,naming,unique_cryptic,"Same unique-list idea, but every name is one letter.","def p(d):
+    v = set()
+    e = []
+    for w in d:
+        if w not in v:
+            v.add(w)
+            e.append(w)
+    return e
+",naming,True
+S0216,readability,nested_search,A search sits inside several layers of conditions and loops.,"def summarize_price(prices, tax):
+    for price in prices:
+        if price > 4:
+            for value in tax:
+                if value > 4:
+                    if price == value:
+                        if price > 10:
+                            if value > 0:
+                                return price
+    return None
+",readability,True
+S0217,readability,nested_search,A search sits inside several layers of conditions and loops.,"def summarize_score(scores, bonus):
+    for score in scores:
+        if score > 2:
+            for value in bonus:
+                if value > 2:
+                    if score == value:
+                        if score > 5:
+                            if value > 0:
+                                return score
+    return None
+",readability,True
+S0218,readability,nested_search,A search sits inside several layers of conditions and loops.,"def summarize_temp(temps, offset):
+    for temp in temps:
+        if temp > 3:
+            for value in offset:
+                if value > 3:
+                    if temp == value:
+                        if temp > 8:
+                            if value > 0:
+                                return temp
+    return None
+",readability,True
+S0219,readability,nested_search,A search sits inside several layers of conditions and loops.,"def summarize_vote(votes, weight):
+    for vote in votes:
+        if vote > 6:
+            for value in weight:
+                if value > 6:
+                    if vote == value:
+                        if vote > 12:
+                            if value > 0:
+                                return vote
+    return None
+",readability,True
+S0220,readability,noisy_comments,The comments repeat the word draft and do not explain the total.,"def summarize_price(prices):
+    # draft note
+    # draft note
+    # draft note
+    total = 0
+    # draft note
+    for price in prices:
+        # draft note
+        total += price
+        # draft note
+    # draft note
+    # draft note
+    # draft note
+    return total
+",clean,False
+S0221,readability,noisy_comments,The comments repeat the word draft and do not explain the total.,"def summarize_score(scores):
+    # draft note
+    # draft note
+    # draft note
+    total = 0
+    # draft note
+    for score in scores:
+        # draft note
+        total += score
+        # draft note
+    # draft note
+    # draft note
+    # draft note
+    return total
+",clean,False
+S0222,readability,noisy_comments,The comments repeat the word draft and do not explain the total.,"def summarize_temp(temps):
+    # draft note
+    # draft note
+    # draft note
+    total = 0
+    # draft note
+    for temp in temps:
+        # draft note
+        total += temp
+        # draft note
+    # draft note
+    # draft note
+    # draft note
+    return total
+",clean,False
+S0223,readability,noisy_comments,The comments repeat the word draft and do not explain the total.,"def summarize_vote(votes):
+    # draft note
+    # draft note
+    # draft note
+    total = 0
+    # draft note
+    for vote in votes:
+        # draft note
+        total += vote
+        # draft note
+    # draft note
+    # draft note
+    # draft note
+    return total
+",clean,False
+S0232,readability,stacked_conditions,A ladder of thresholds is nested instead of written flat.,"def summarize_price(price):
+    if price > 4:
+        if price > 10:
+            if price > 20:
+                if price > 30:
+                    if price > 40:
+                        if price > 50:
+                            return ""huge""
+                        return ""large""
+                    return ""big""
+                return ""medium""
+            return ""small""
+        return ""minor""
+    return ""tiny""
+",readability,True
+S0233,readability,stacked_conditions,A ladder of thresholds is nested instead of written flat.,"def summarize_score(score):
+    if score > 2:
+        if score > 5:
+            if score > 20:
+                if score > 30:
+                    if score > 40:
+                        if score > 50:
+                            return ""huge""
+                        return ""large""
+                    return ""big""
+                return ""medium""
+            return ""small""
+        return ""minor""
+    return ""tiny""
+",readability,True
+S0234,readability,stacked_conditions,A ladder of thresholds is nested instead of written flat.,"def summarize_temp(temp):
+    if temp > 3:
+        if temp > 8:
+            if temp > 20:
+                if temp > 30:
+                    if temp > 40:
+                        if temp > 50:
+                            return ""huge""
+                        return ""large""
+                    return ""big""
+                return ""medium""
+            return ""small""
+        return ""minor""
+    return ""tiny""
+",readability,True
+S0235,readability,stacked_conditions,A ladder of thresholds is nested instead of written flat.,"def summarize_vote(vote):
+    if vote > 6:
+        if vote > 12:
+            if vote > 20:
+                if vote > 30:
+                    if vote > 40:
+                        if vote > 50:
+                            return ""huge""
+                        return ""large""
+                    return ""big""
+                return ""medium""
+            return ""small""
+        return ""minor""
+    return ""tiny""
+",readability,True
+S0240,syntax,bad_indent,The return line is not indented inside the function.,"def summarize_price(prices):
+return prices
+",syntax,True
+S0241,syntax,bad_indent,The return line is not indented inside the function.,"def summarize_score(scores):
+return scores
+",syntax,True
+S0242,syntax,bad_indent,The return line is not indented inside the function.,"def summarize_temp(temps):
+return temps
+",syntax,True
+S0243,syntax,bad_indent,The return line is not indented inside the function.,"def summarize_vote(votes):
+return votes
+",syntax,True
+S0264,syntax,missing_colon_def,The def line is missing its colon.,"def summarize_price(prices)
+    return prices
+",syntax,True
+S0265,syntax,missing_colon_def,The def line is missing its colon.,"def summarize_score(scores)
+    return scores
+",syntax,True
+S0266,syntax,missing_colon_def,The def line is missing its colon.,"def summarize_temp(temps)
+    return temps
+",syntax,True
+S0267,syntax,missing_colon_def,The def line is missing its colon.,"def summarize_vote(votes)
+    return votes
+",syntax,True
+S0284,syntax,unclosed_string,The opening quote never closes.,"def summarize_price():
+    label = ""hello
+    return label
+",syntax,True
+S0285,syntax,unclosed_string,The opening quote never closes.,"def summarize_score():
+    label = ""hello
+    return label
+",syntax,True
+S0286,syntax,unclosed_string,The opening quote never closes.,"def summarize_temp():
+    label = ""hello
+    return label
+",syntax,True
+S0287,syntax,unclosed_string,The opening quote never closes.,"def summarize_vote():
+    label = ""hello
+    return label
+",syntax,True
